@@ -8,6 +8,7 @@ import {
   Gauge,
   Lock,
   MoonStar,
+  Paperclip,
   Play,
   Radio,
   Search,
@@ -858,6 +859,150 @@ function SeaLogScene() {
   );
 }
 
+/* DayLedger — the Year tab (two separate New York counters and what is still
+   undocumented) and the Journal. Figures and labels mirror the app's demo
+   year (`-seedDemoYear`): 122 / 183 State, 70 / 183 City, 3 days with no
+   entry, the Beekman hotel folio on Feb 11. The "written later" row
+   illustrates the app's disclosure label. The scenes show counts and gaps,
+   never a residency verdict — the product rule. */
+
+const DAY_COUNTERS = [
+  {
+    name: "New York State",
+    value: "122 / 183",
+    ratio: 122 / 183,
+    notes: [
+      "61 more days would still keep you at 183 or fewer.",
+      "89 counted days with no evidence yet, just your word.",
+    ],
+  },
+  {
+    name: "New York City",
+    value: "70 / 183",
+    ratio: 70 / 183,
+    notes: [
+      "113 more days would still keep you at 183 or fewer.",
+      "52 counted days with no evidence yet, just your word.",
+    ],
+  },
+];
+
+function DayYearScene() {
+  return (
+    <div className="flex aspect-[16/10] flex-col gap-1.5 bg-muted/30 p-4 text-[10px]">
+      <div className="flex items-baseline justify-between px-0.5 pb-0.5">
+        <p className="font-mono text-[8px] uppercase tracking-widest text-muted-foreground">
+          Tax year
+        </p>
+        <p className="font-mono text-[9px] font-semibold tabular-nums text-muted-foreground">
+          2026
+        </p>
+      </div>
+      {DAY_COUNTERS.map((counter) => (
+        <div
+          key={counter.name}
+          className="rounded-lg border border-border bg-card px-2.5 py-2 leading-tight"
+        >
+          <div className="flex items-baseline justify-between gap-2">
+            <p className="truncate text-[10px] font-semibold tracking-tight">{counter.name}</p>
+            <span className="shrink-0 font-mono text-[10px] font-semibold tabular-nums">
+              {counter.value}
+            </span>
+          </div>
+          <div className="mt-1 h-1 overflow-hidden rounded-full bg-muted">
+            <div
+              className="h-full rounded-full bg-primary"
+              style={{ width: `${Math.round(counter.ratio * 100)}%` }}
+            />
+          </div>
+          {counter.notes.map((note) => (
+            <p key={note} className="truncate pt-0.5 text-[7.5px] text-muted-foreground">
+              {note}
+            </p>
+          ))}
+        </div>
+      ))}
+      <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-2.5 py-1.5">
+        <AlertTriangle className="size-3 shrink-0 text-amber-500" strokeWidth={2} />
+        <p className="truncate text-[9px] font-semibold tracking-tight">
+          Fill the gaps — 3 days with no entry
+        </p>
+      </div>
+    </div>
+  );
+}
+
+const DAY_JOURNAL_ROWS: Array<
+  | { kind: "month"; label: string }
+  | {
+      kind: "day";
+      date: string;
+      jurisdiction: string;
+      attested: "there" | "away";
+      evidence?: string;
+      later?: boolean;
+    }
+> = [
+  { kind: "month", label: "November 2026" },
+  { kind: "day", date: "2026-11-18", jurisdiction: "New York State", attested: "away", evidence: "Boarding pass" },
+  { kind: "day", date: "2026-11-17", jurisdiction: "New York State", attested: "away" },
+  { kind: "day", date: "2026-11-16", jurisdiction: "New York State", attested: "away", later: true },
+  { kind: "month", label: "February 2026" },
+  {
+    kind: "day",
+    date: "2026-02-11",
+    jurisdiction: "New York State",
+    attested: "there",
+    evidence: "Hotel folio, The Beekman — checkout receipt",
+  },
+  { kind: "day", date: "2026-02-10", jurisdiction: "New York City", attested: "there" },
+];
+
+function DayJournalScene() {
+  return (
+    <div className="flex aspect-[16/10] flex-col gap-1 bg-muted/30 p-4 text-[10px]">
+      {DAY_JOURNAL_ROWS.map((row) =>
+        row.kind === "month" ? (
+          <p
+            key={row.label}
+            className="px-0.5 pb-0.5 pt-1 font-mono text-[8px] uppercase tracking-widest text-muted-foreground first:pt-0"
+          >
+            {row.label}
+          </p>
+        ) : (
+          <div
+            key={`${row.date}-${row.jurisdiction}`}
+            className="flex items-center gap-2 rounded-lg border border-border bg-card px-2.5 py-1.5"
+          >
+            <span className="w-14 shrink-0 font-mono text-[8.5px] font-semibold tabular-nums">
+              {row.date}
+            </span>
+            <div className="min-w-0 leading-tight">
+              <p className="flex items-center gap-1 truncate text-[9.5px] font-semibold tracking-tight">
+                {row.jurisdiction}
+                <span className="rounded-full bg-muted px-1.5 py-px font-mono text-[7px] font-medium text-muted-foreground">
+                  {row.attested}
+                </span>
+              </p>
+              {row.evidence && (
+                <p className="flex items-center gap-0.5 truncate text-[8px] text-muted-foreground">
+                  <Paperclip className="size-2 shrink-0" strokeWidth={1.8} />
+                  {row.evidence}
+                </p>
+              )}
+            </div>
+            {row.later && (
+              <span className="ml-auto shrink-0 rounded-full bg-amber-500/15 px-1.5 py-px font-mono text-[7.5px] font-semibold text-amber-700">
+                written later
+              </span>
+            )}
+          </div>
+        ),
+      )}
+    </div>
+  );
+}
+
 const SCENE_TITLES: Record<MockupScene, string> = {
   editor: "PureScribe — interview.m4a",
   models: "PureScribe — Models",
@@ -871,6 +1016,8 @@ const SCENE_TITLES: Record<MockupScene, string> = {
   upkeep: "Serviced — Assets",
   seaprogress: "SeaTally — Progress",
   sealog: "SeaTally — Passages",
+  dayyear: "DayLedger — Year",
+  dayjournal: "DayLedger — Journal",
 };
 
 /** A full app window rendering the requested scene. */
@@ -899,6 +1046,8 @@ export function AppMockup({
         {scene === "upkeep" && <UpkeepScene />}
         {scene === "seaprogress" && <SeaProgressScene />}
         {scene === "sealog" && <SeaLogScene />}
+        {scene === "dayyear" && <DayYearScene />}
+        {scene === "dayjournal" && <DayJournalScene />}
       </MacWindow>
     </div>
   );

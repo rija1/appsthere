@@ -17,7 +17,8 @@ export function pick(text: Localized, locale: string): string {
  * Vector scenes rendered by `@/components/mockups`. Each scene is specific to
  * one app — `editor`/`models`/`export`/`dropzone` are PureScribe, `console`
  * and `units` are Stagebox Remote, `logbook` and `recency` are Pilote,
- * `dueboard` and `upkeep` are Serviced — so the window title can be derived
+ * `dueboard` and `upkeep` are Serviced, `seaprogress` and `sealog` are
+ * SeaTally, `dayyear` and `dayjournal` are DayLedger — so the window title can be derived
  * from the scene alone.
  */
 export type MockupScene =
@@ -32,7 +33,9 @@ export type MockupScene =
   | "dueboard"
   | "upkeep"
   | "seaprogress"
-  | "sealog";
+  | "sealog"
+  | "dayyear"
+  | "dayjournal";
 
 export interface AppFeature {
   id: string;
