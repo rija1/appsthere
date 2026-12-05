@@ -18,7 +18,7 @@ export function pick(text: Localized, locale: string): string {
  * one app — `editor`/`models`/`export`/`dropzone` are PureScribe, `console`
  * and `units` are Stagebox Remote, `logbook` and `recency` are Pilote,
  * `dueboard` and `upkeep` are Serviced, `seaprogress` and `sealog` are
- * SeaTally, `dayyear` and `dayjournal` are DayLedger — so the window title can be derived
+ * SeaTally, `dayyear` and `dayjournal` are DayLedger, `fundoverview` and `fundform` are Fundshore — so the window title can be derived
  * from the scene alone.
  */
 export type MockupScene =
@@ -35,7 +35,9 @@ export type MockupScene =
   | "seaprogress"
   | "sealog"
   | "dayyear"
-  | "dayjournal";
+  | "dayjournal"
+  | "fundoverview"
+  | "fundform";
 
 export interface AppFeature {
   id: string;

@@ -1,5 +1,6 @@
 import type { AppDefinition } from "@/content/types";
 import { dayLedger } from "./dayledger";
+import { fundshore } from "./fundshore";
 import { pilote } from "./pilote";
 import { pureScribe } from "./purescribe";
 import { seaTally } from "./seatally";
@@ -18,6 +19,7 @@ export const apps: AppDefinition[] = [
   serviced,
   seaTally,
   dayLedger,
+  fundshore,
 ];
 
 export function getApp(slug: string): AppDefinition | undefined {

@@ -1003,6 +1003,107 @@ function DayJournalScene() {
   );
 }
 
+/* Fundshore — the Overview (FBAR, Form 8938, Form 8621) and a Form 8621
+   Part V result. Figures mirror the app's demo data (`-seedDemoData`), which
+   is invented and is not a worked tax example. The scenes show what the app
+   computed and which line it belongs to — never advice. */
+
+const FUND_OVERVIEW_CARDS = [
+  {
+    form: "FBAR",
+    sub: "FinCEN Form 114 · foreign financial accounts",
+    label: "Aggregate maximum value",
+    value: "$121,111",
+    note: "Over $10,000 · due Apr 15, 2025, extended to Oct 15, 2025",
+  },
+  {
+    form: "Form 8938",
+    sub: "Specified foreign financial assets",
+    label: "Total on the last day",
+    value: "$109,650",
+    note: "Your thresholds: $50,000 · $75,000",
+  },
+  {
+    form: "Form 8621",
+    sub: "One form per fund",
+    label: "Europe Equity Fund · Part V",
+    value: "$4,285.52",
+    note: "Line 5(c) amount · Section 1291 fund",
+  },
+];
+
+function FundOverviewScene() {
+  return (
+    <div className="flex aspect-[16/10] flex-col gap-1.5 bg-muted/30 p-4 text-[10px]">
+      <div className="flex items-baseline justify-between px-0.5 pb-0.5">
+        <p className="font-mono text-[8px] uppercase tracking-widest text-muted-foreground">
+          Tax year
+        </p>
+        <p className="font-mono text-[9px] font-semibold tabular-nums text-muted-foreground">
+          2024
+        </p>
+      </div>
+      {FUND_OVERVIEW_CARDS.map((card) => (
+        <div
+          key={card.form}
+          className="rounded-lg border border-border bg-card px-2.5 py-2 leading-tight"
+        >
+          <div className="flex items-baseline justify-between gap-2">
+            <p className="truncate text-[10px] font-semibold tracking-tight">{card.form}</p>
+            <p className="truncate text-[7.5px] text-muted-foreground">{card.sub}</p>
+          </div>
+          <div className="flex items-baseline justify-between gap-2 pt-1">
+            <p className="truncate text-[9px]">{card.label}</p>
+            <span className="shrink-0 font-mono text-[10px] font-semibold tabular-nums">
+              {card.value}
+            </span>
+          </div>
+          <p className="truncate pt-0.5 text-[7.5px] text-muted-foreground">{card.note}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const FUND_FORM_LINES = [
+  { line: "15a", label: "Total distributions in 2024", value: "1,381.82 EUR" },
+  { line: "15c", label: "Line 15b divided by 3", value: "142.89 EUR" },
+  { line: "15d", label: "Line 15c multiplied by 125%", value: "178.62 EUR" },
+  { line: "15e(1)", label: "Total excess distribution", value: "1,203.20 EUR" },
+  { line: "15f", label: "Gain on disposition of stock", value: "$2,500.00" },
+  { line: "16c", label: "Increase in tax for prior PFIC years", value: "$1,215.47" },
+  { line: "16f", label: "Interest", value: "$252.82" },
+];
+
+function FundFormScene() {
+  return (
+    <div className="flex aspect-[16/10] flex-col bg-muted/30 p-4 text-[10px]">
+      <div className="flex min-h-0 flex-1 flex-col rounded-lg border border-border bg-card px-2.5 py-2">
+        <p className="truncate text-[9.5px] font-semibold tracking-tight">
+          Part V — Block 1: acquired 2019-03-14, 300 shares at year end
+        </p>
+        <p className="truncate pb-1 text-[7.5px] text-muted-foreground">
+          IRC 1291 · Instructions for Form 8621, lines 15a to 16f
+        </p>
+        {FUND_FORM_LINES.map((row) => (
+          <div
+            key={row.line}
+            className="flex items-center gap-2 border-t border-border py-[3px] leading-tight"
+          >
+            <span className="w-9 shrink-0 rounded bg-muted px-1 py-px text-center font-mono text-[7px] font-medium text-muted-foreground">
+              {row.line}
+            </span>
+            <p className="min-w-0 flex-1 truncate text-[8.5px]">{row.label}</p>
+            <span className="shrink-0 font-mono text-[8.5px] font-semibold tabular-nums">
+              {row.value}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const SCENE_TITLES: Record<MockupScene, string> = {
   editor: "PureScribe — interview.m4a",
   models: "PureScribe — Models",
@@ -1018,6 +1119,8 @@ const SCENE_TITLES: Record<MockupScene, string> = {
   sealog: "SeaTally — Passages",
   dayyear: "DayLedger — Year",
   dayjournal: "DayLedger — Journal",
+  fundoverview: "Fundshore — Overview",
+  fundform: "Fundshore — Europe Equity Fund",
 };
 
 /** A full app window rendering the requested scene. */
@@ -1048,6 +1151,8 @@ export function AppMockup({
         {scene === "sealog" && <SeaLogScene />}
         {scene === "dayyear" && <DayYearScene />}
         {scene === "dayjournal" && <DayJournalScene />}
+        {scene === "fundoverview" && <FundOverviewScene />}
+        {scene === "fundform" && <FundFormScene />}
       </MacWindow>
     </div>
   );
