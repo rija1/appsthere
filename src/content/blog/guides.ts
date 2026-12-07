@@ -484,4 +484,128 @@ export const guides: BlogPost[] = [
       },
     ],
   },
+
+  {
+    slug: "lapl-vs-ppl-hours-easa",
+    category: "guides",
+    locales: ["en", "fr"],
+    relatedApp: "pilote",
+    title: enFr(
+      "LAPL or PPL: the hours EASA asks for, and what it takes to stay current",
+      "LAPL ou PPL : les heures demandées par l'EASA, et ce qu'il faut pour rester à jour",
+    ),
+    excerpt: enFr(
+      "Training minimums, privileges, the upgrade from LAPL to PPL and the two different ways each licence stays valid, taken from the text of Part-FCL.",
+      "Minimums de formation, privilèges, passage du LAPL au PPL et les deux façons différentes dont chaque licence reste valide, d'après le texte du Part-FCL.",
+    ),
+    publishedAt: "2026-12-07",
+    readingMinutes: 6,
+    sections: [
+      {
+        paragraphs: [
+          enFr(
+            "Flying schools in Europe usually offer two routes to a private aeroplane licence: the LAPL(A), the light aircraft pilot licence, and the PPL(A). Both are defined in Part-FCL, the EASA aircrew regulation. The hours look close on paper, and the real gap shows up later, in what you're allowed to fly and in how you keep the licence alive. Everything below is quoted or summarised from the EASA Easy Access Rules, linked at the end.",
+            "En Europe, les écoles de pilotage proposent en général deux voies vers une licence d'avion privée : le LAPL(A), licence de pilote d'aéronef léger, et le PPL(A). Les deux sont définies dans le Part-FCL, le règlement EASA sur les navigants. Sur le papier, les heures se ressemblent, et l'écart réel apparaît plus tard, dans ce que vous avez le droit de piloter et dans la façon de garder la licence valide. Tout ce qui suit est cité ou résumé d'après les Easy Access Rules de l'EASA, en lien à la fin.",
+          ),
+        ],
+      },
+      {
+        heading: enFr("What each licence lets you fly", "Ce que chaque licence permet de piloter"),
+        paragraphs: [
+          enFr(
+            "FCL.105.A gives the LAPL(A) holder single-engine piston aeroplanes, land or sea, and touring motor gliders, with a maximum certificated take-off mass of 2,000 kg or less, \"carrying a maximum of 3 passengers, such that there are always a maximum of 4 persons on board.\" There's one more condition: you can only carry passengers after 10 hours as pilot in command on aeroplanes or TMGs following the issue of the licence. Pilots who previously held a PPL, CPL, ATPL or MPL are exempt.",
+            "Le FCL.105.A donne au titulaire du LAPL(A) les monomoteurs à pistons, terrestres ou hydravions, et les motoplaneurs (TMG), d'une masse maximale certifiée au décollage de 2 000 kg au plus, avec 3 passagers au maximum, de sorte qu'il n'y ait jamais plus de 4 personnes à bord. Une condition s'ajoute : vous ne pouvez emmener des passagers qu'après 10 heures comme commandant de bord sur avion ou TMG depuis la délivrance de la licence. Les pilotes qui ont détenu un PPL, CPL, ATPL ou MPL en sont dispensés.",
+          ),
+          enFr(
+            "FCL.205.A gives the PPL(A) holder the right to act without remuneration as pilot in command or co-pilot of aeroplanes or TMGs in non-commercial operations, plus all the privileges of the LAPL(A). There's no mass cap and no passenger cap written into the licence itself. The limits come from the class and type ratings you add to it.",
+            "Le FCL.205.A donne au titulaire du PPL(A) le droit d'agir sans rémunération comme commandant de bord ou copilote d'avions ou de TMG en exploitation non commerciale, ainsi que tous les privilèges du LAPL(A). La licence elle-même ne fixe ni plafond de masse ni plafond de passagers. Les limites viennent des qualifications de classe et de type que vous y ajoutez.",
+          ),
+        ],
+      },
+      {
+        heading: enFr("Minimum training hours", "Les heures de formation minimales"),
+        paragraphs: [
+          enFr(
+            "These are minimums. Most students need more, and your school will tell you where you stand.",
+            "Ce sont des minimums. La plupart des élèves en font davantage, et votre école vous dira où vous en êtes.",
+          ),
+        ],
+        list: [
+          enFr(
+            "LAPL(A), FCL.110.A: at least 30 hours of flight instruction, including 15 hours dual in the class used for the skill test and 6 hours of supervised solo. The solo time includes at least 3 hours cross-country, with one cross-country flight of at least 150 km (80 NM) and a full-stop landing at another aerodrome.",
+            "LAPL(A), FCL.110.A : au moins 30 heures d'instruction en vol, dont 15 heures en double commande dans la classe de l'examen pratique et 6 heures de solo supervisé. Ce solo comprend au moins 3 heures de navigation, dont un vol d'au moins 150 km (80 NM) avec un atterrissage complet sur un autre aérodrome.",
+          ),
+          enFr(
+            "PPL(A), FCL.210.A: at least 45 hours of flight instruction, of which up to 5 may be in a simulator (FSTD), including 25 hours dual and 10 hours of supervised solo. The solo time includes at least 5 hours cross-country, with one cross-country flight of at least 270 km (150 NM) and full-stop landings at two aerodromes other than the departure one.",
+            "PPL(A), FCL.210.A : au moins 45 heures d'instruction en vol, dont 5 au plus sur simulateur (FSTD), avec 25 heures en double commande et 10 heures de solo supervisé. Ce solo comprend au moins 5 heures de navigation, dont un vol d'au moins 270 km (150 NM) avec des atterrissages complets sur deux aérodromes autres que celui de départ.",
+          ),
+          enFr(
+            "Prior experience: for the LAPL(A), a school can credit earlier time as pilot in command after a pre-entry flight test, up to 50 % of the hours and never the supervised solo part. For the PPL(A), holders of a licence for another aircraft category (balloons excepted) get 10 % of their PIC time, capped at 10 hours, and again never the solo part.",
+            "Expérience antérieure : pour le LAPL(A), l'école peut créditer du temps de commandant de bord déjà acquis après un test en vol d'entrée, jusqu'à 50 % des heures et jamais la partie solo supervisé. Pour le PPL(A), les titulaires d'une licence d'une autre catégorie d'aéronef (sauf ballon) récupèrent 10 % de leur temps de commandant de bord, plafonné à 10 heures, là encore sans la partie solo.",
+          ),
+        ],
+      },
+      {
+        heading: enFr("Starting with the LAPL and upgrading later", "Commencer par le LAPL et passer au PPL ensuite"),
+        paragraphs: [
+          enFr(
+            "Plenty of pilots take the LAPL first because it's quicker and cheaper, then move up. FCL.210.A(b) sets out that path: after the LAPL(A) is issued, you need at least 15 hours of flight time on aeroplanes, of which at least 10 are instruction in a course at a DTO or ATO. That course includes at least 4 hours of supervised solo, with at least 2 hours cross-country and one flight of at least 270 km (150 NM) with full-stop landings at two other aerodromes.",
+            "Beaucoup de pilotes passent d'abord le LAPL, plus court et moins cher, puis montent d'un cran. Le FCL.210.A(b) décrit ce chemin : après la délivrance du LAPL(A), il faut au moins 15 heures de vol sur avion, dont au moins 10 d'instruction dans une formation en DTO ou en ATO. Cette formation comprend au moins 4 heures de solo supervisé, dont au moins 2 heures de navigation et un vol d'au moins 270 km (150 NM) avec des atterrissages complets sur deux autres aérodromes.",
+          ),
+          enFr(
+            "In other words, the long solo cross-country is the piece you'll do in either case. If you already know you'll want more than four seats or heavier aeroplanes, it's worth doing the sums with your school before you pick the LAPL.",
+            "Autrement dit, la grande navigation en solo est l'étape que vous ferez de toute façon. Si vous savez déjà que vous voudrez plus de quatre places ou des avions plus lourds, faites le calcul avec votre école avant de choisir le LAPL.",
+          ),
+        ],
+      },
+      {
+        heading: enFr("Staying current: two different clocks", "Rester à jour : deux horloges différentes"),
+        paragraphs: [
+          enFr(
+            "This is where the two licences really differ, and where logbooks get misread.",
+            "C'est là que les deux licences diffèrent vraiment, et là que les carnets de vol sont souvent mal lus.",
+          ),
+          enFr(
+            "The LAPL(A) has no rating to revalidate. FCL.140.A works on a rolling window: you may exercise the privileges only if, in the last 2 years, you've flown at least 12 hours as PIC or dual or solo under an instructor's supervision, including 12 take-offs and landings and refresher training of at least 1 hour with an instructor. The other way is a LAPL(A) proficiency check with an examiner. Because the window rolls, you need to look back 24 months from the day you plan to fly, every time.",
+            "Le LAPL(A) n'a pas de qualification à prolonger. Le FCL.140.A fonctionne sur une fenêtre glissante : vous ne pouvez exercer les privilèges que si, au cours des 2 dernières années, vous avez volé au moins 12 heures comme commandant de bord, ou en double commande, ou en solo sous la supervision d'un instructeur, dont 12 décollages et atterrissages et une formation de remise à niveau d'au moins 1 heure avec un instructeur. L'autre voie est un contrôle de compétence LAPL(A) avec un examinateur. Comme la fenêtre glisse, il faut regarder 24 mois en arrière à partir du jour où vous comptez voler, à chaque fois.",
+          ),
+          enFr(
+            "On a PPL(A), you fly single-engine pistons on an SEP class rating, which has an expiry date. FCL.740.A(b)(1) offers two ways to revalidate it: pass a proficiency check with an examiner in the 3 months before expiry, or, in the 12 months before expiry, log 12 hours in the class, including 6 hours as PIC, 12 take-offs and 12 landings, and a refresher flight of at least 1 hour with an FI or CRI. Here the reference point is the expiry date written on the licence, and hours flown earlier than 12 months before it don't count.",
+            "Avec un PPL(A), vous pilotez les monomoteurs à pistons au titre d'une qualification de classe SEP, qui a une date d'échéance. Le FCL.740.A(b)(1) offre deux façons de la prolonger : réussir un contrôle de compétence avec un examinateur dans les 3 mois qui précèdent l'échéance, ou bien, dans les 12 mois qui la précèdent, totaliser 12 heures dans la classe, dont 6 heures comme commandant de bord, 12 décollages et 12 atterrissages, et un vol de remise à niveau d'au moins 1 heure avec un FI ou un CRI. Ici, le point de référence est la date d'échéance inscrite sur la licence, et les heures volées plus de 12 mois avant elle ne comptent pas.",
+          ),
+          enFr(
+            "Both licences also come with the passenger rule in FCL.060: three take-offs, approaches and landings in the preceding 90 days before you carry anyone. That one is separate from both clocks above.",
+            "Les deux licences sont aussi soumises à la règle des passagers du FCL.060 : trois décollages, approches et atterrissages dans les 90 jours précédents avant d'emmener qui que ce soit. Elle s'ajoute aux deux horloges ci-dessus.",
+          ),
+        ],
+      },
+      {
+        heading: enFr("Keeping track in your logbook", "Le suivi dans votre carnet de vol"),
+        paragraphs: [
+          enFr(
+            "Whichever licence you hold, the useful habit is the same: log take-offs and landings as their own numbers, mark the flights flown with an instructor, and check the totals against the right window before the deadline, while there's still time to book a lesson.",
+            "Quelle que soit votre licence, la bonne habitude est la même : notez les décollages et atterrissages comme des chiffres à part, signalez les vols faits avec un instructeur, et vérifiez les totaux sur la bonne fenêtre avant l'échéance, tant qu'il reste le temps de réserver une leçon.",
+          ),
+          enFr(
+            "[Pilot](/apps/pilote), our logbook app, tracks the FCL.740.A revalidation conditions over the 12 months before your SEP expiry date, along with passenger currency under FCL.060, and warns you 30 days before a medical or licence deadline. It works offline and keeps the logbook on your own devices.",
+            "[Pilote](/apps/pilote), notre carnet de vol, suit les conditions de prolongation du FCL.740.A sur les 12 mois qui précèdent l'échéance de votre SEP, ainsi que l'expérience récente pour l'emport de passagers selon le FCL.060, et vous prévient 30 jours avant l'échéance d'un certificat médical ou d'une licence. Il fonctionne hors ligne et garde le carnet sur vos propres appareils.",
+          ),
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: "EASA: Easy Access Rules for Aircrew, Regulation (EU) No 1178/2011 (FCL.105.A, FCL.110.A, FCL.140.A), revision from August 2023",
+        url: "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?page=7",
+      },
+      {
+        label: "EASA: Easy Access Rules for Aircrew (FCL.205.A, FCL.210.A)",
+        url: "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?page=10",
+      },
+      {
+        label: "EASA: Easy Access Rules for Aircrew (FCL.740.A)",
+        url: "https://www.easa.europa.eu/en/node/134314?page=21&regulatory-subject=Part-FCL",
+      },
+    ],
+  },
 ];
