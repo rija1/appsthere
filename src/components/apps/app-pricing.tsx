@@ -45,7 +45,7 @@ export async function AppPricing({ app }: { app: AppDefinition }) {
                   )}
                 </div>
                 <p className="pt-3 font-mono text-4xl font-medium tracking-tight">
-                  {formatUsd(tier.amountUsd, locale)}
+                  {formatUsd(tier.amountUsd, locale, tier.currency)}
                   {tier.amountUsd > 0 && (
                     <span className="pl-2 font-sans text-sm font-normal text-muted-foreground">
                       {t("common.oneTime")}

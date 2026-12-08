@@ -70,7 +70,7 @@ export async function FeaturedApps() {
                           </span>
                           {paidTier ? (
                             <>
-                              {" · "}Pro {formatUsd(paidTier.amountUsd, locale)}{" "}
+                              {" · "}Pro {formatUsd(paidTier.amountUsd, locale, paidTier.currency)}{" "}
                               <span className="text-muted-foreground">
                                 ({t("common.oneTime")})
                               </span>

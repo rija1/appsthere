@@ -1104,6 +1104,168 @@ function FundFormScene() {
   );
 }
 
+/* Hoirie — the seven-step dashboard and step 6 (inheritance tax per heir).
+   Figures mirror the app's demo file (`-demo 1`), which is invented. The
+   scenes show a calculation from the user's own entries, never advice. */
+
+const HOIRIE_STEPS = [
+  "Le défunt",
+  "Le périmètre",
+  "Les héritiers et leurs liens",
+  "L'actif et le passif",
+  "Les parts et les abattements",
+  "Les droits par héritier",
+  "Le récapitulatif",
+];
+
+function HoirieStepsScene() {
+  return (
+    <div className="flex aspect-[16/10] flex-col gap-1.5 bg-muted/30 p-4 text-[10px]">
+      <div className="rounded-lg border border-border bg-card px-2.5 py-1.5 leading-tight">
+        <p className="truncate font-serif text-[10.5px] font-semibold tracking-tight">
+          Succession de Jeanne Exemple
+        </p>
+        <div className="flex items-baseline justify-between gap-2 pt-0.5">
+          <p className="truncate text-[7.5px] uppercase tracking-wider text-muted-foreground">
+            Délai de dépôt — CGI, art. 641
+          </p>
+          <p className="shrink-0 text-[8px] font-semibold text-brand">121 jours restants</p>
+        </div>
+        <p className="font-serif text-[12px] font-semibold">6 avril 2027</p>
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col rounded-lg border border-border bg-card px-2.5 py-1">
+        {HOIRIE_STEPS.map((step, i) => (
+          <div
+            key={step}
+            className="flex items-center gap-2 border-t border-border py-[2px] leading-tight first:border-t-0"
+          >
+            <span className="flex size-3.5 shrink-0 items-center justify-center rounded-full bg-brand font-serif text-[7px] font-semibold text-brand-foreground">
+              {i + 1}
+            </span>
+            <p className="min-w-0 flex-1 truncate text-[8.5px]">{step}</p>
+            <span className="shrink-0 text-[7px] text-muted-foreground">Prêt</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const HOIRIE_BRACKETS = [
+  { label: "5 % sur 8 072 €", value: "403,60 €" },
+  { label: "10 % sur 4 037 €", value: "403,70 €" },
+  { label: "15 % sur 3 823 €", value: "573,45 €" },
+  { label: "20 % sur 64 068 €", value: "12 813,60 €" },
+];
+
+function HoirieDroitsScene() {
+  return (
+    <div className="flex aspect-[16/10] flex-col gap-1.5 bg-muted/30 p-4 text-[10px]">
+      <div className="flex items-end justify-between rounded-lg border border-border bg-card px-2.5 py-1.5 leading-tight">
+        <div>
+          <p className="text-[7px] uppercase tracking-wider text-muted-foreground">
+            D&apos;après les éléments saisis
+          </p>
+          <p className="text-[8.5px]">Total des droits calculés</p>
+        </div>
+        <p className="font-serif text-[15px] font-semibold tabular-nums">26 582 €</p>
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col rounded-lg border border-border bg-card px-2.5 py-1.5 leading-tight">
+        <p className="font-serif text-[10px] font-semibold">Marc Exemple</p>
+        <p className="pb-0.5 text-[7px] text-muted-foreground">Enfant</p>
+        {[
+          { label: "Part reçue", value: "180 000 €" },
+          { label: "Abattement appliqué — CGI, art. 779 I", value: "−100 000 €" },
+        ].map((row) => (
+          <div key={row.label} className="flex justify-between gap-2 border-t border-border py-[2px]">
+            <p className="truncate text-[8px]">{row.label}</p>
+            <span className="shrink-0 font-mono text-[8px] tabular-nums">{row.value}</span>
+          </div>
+        ))}
+        {HOIRIE_BRACKETS.map((row) => (
+          <div key={row.label} className="flex justify-between gap-2 py-[1.5px] pl-2">
+            <p className="truncate text-[7.5px] text-muted-foreground">{row.label}</p>
+            <span className="shrink-0 font-mono text-[7.5px] tabular-nums">{row.value}</span>
+          </div>
+        ))}
+        <div className="mt-auto flex justify-between gap-2 border-t border-border pt-[3px]">
+          <p className="text-[8.5px] font-semibold">Droits calculés</p>
+          <span className="font-mono text-[8.5px] font-semibold tabular-nums">14 194 €</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* Gift Aid Desk — the Desk and the Claims schedule. Figures mirror the
+   app's demo data (`-seedDemoData`), which is invented. Nothing here is
+   official or submitted to HMRC. */
+
+function GiftDeskScene() {
+  return (
+    <div className="flex aspect-[16/10] flex-col gap-1.5 bg-muted/30 p-4 text-[10px]">
+      <div className="rounded-lg border border-l-4 border-border border-l-emerald-600 bg-card px-2.5 py-1.5 leading-tight">
+        <p className="text-[7.5px] text-muted-foreground">Ready to claim</p>
+        <p className="font-mono text-[15px] font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
+          £210.00 <span className="font-sans text-[8px] font-normal text-muted-foreground">from HMRC</span>
+        </p>
+        <p className="text-[7.5px] text-muted-foreground">on £840.00 of gifts (19), at 25p per £1</p>
+      </div>
+      <div className="rounded-lg border border-l-4 border-border border-l-amber-500 bg-card px-2.5 py-1 leading-tight">
+        <p className="text-[8.5px] font-semibold text-amber-700 dark:text-amber-400">Needs attention</p>
+        <p className="truncate text-[7.5px] text-muted-foreground">
+          4 gifts (£245.00) with no donor or no valid declaration
+        </p>
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col rounded-lg border border-border bg-card px-2.5 py-1 leading-tight">
+        <div className="flex items-baseline justify-between">
+          <p className="text-[9px] font-semibold">Year to 31/12/2026</p>
+          <p className="text-[7px] text-muted-foreground">Claim by 31 Dec 2030</p>
+        </div>
+        {[
+          { label: "Claimed", value: "£0.00" },
+          { label: "Ready to claim", value: "£780.00" },
+          { label: "Needs attention", value: "£245.00" },
+          { label: "Not claimable", value: "£120.00" },
+        ].map((row) => (
+          <div key={row.label} className="flex justify-between gap-2 py-[1.5px]">
+            <p className="truncate text-[8px]">{row.label}</p>
+            <span className="shrink-0 font-mono text-[8px] tabular-nums">{row.value}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const GIFT_CLAIM_ROWS = [
+  { label: "HMRC charities reference", value: "XT00000" },
+  { label: "Lines", value: "5 / 1000" },
+  { label: "Total donations", value: "£840.00" },
+  { label: "Earliest donation date (Box 1)", value: "15/06/2022" },
+  { label: "Estimated repayment", value: "£210.00" },
+];
+
+function GiftClaimScene() {
+  return (
+    <div className="flex aspect-[16/10] flex-col gap-1.5 bg-muted/30 p-4 text-[10px]">
+      <div className="flex min-h-0 flex-1 flex-col rounded-lg border border-border bg-card px-2.5 py-1.5 leading-tight">
+        <p className="pb-0.5 text-[7.5px] uppercase tracking-wider text-muted-foreground">Schedule</p>
+        {GIFT_CLAIM_ROWS.map((row) => (
+          <div key={row.label} className="flex justify-between gap-2 border-t border-border py-[3px]">
+            <p className="truncate text-[8.5px]">{row.label}</p>
+            <span className="shrink-0 font-mono text-[8.5px] font-semibold tabular-nums">{row.value}</span>
+          </div>
+        ))}
+      </div>
+      <div className="rounded-lg border border-border bg-card px-2.5 py-1.5 leading-tight">
+        <p className="text-[8.5px] text-brand">Save the HMRC spreadsheet (.ods)</p>
+        <p className="pt-0.5 text-[8.5px] text-brand">Save as CSV</p>
+      </div>
+    </div>
+  );
+}
+
 const SCENE_TITLES: Record<MockupScene, string> = {
   editor: "PureScribe — interview.m4a",
   models: "PureScribe — Models",
@@ -1121,6 +1283,10 @@ const SCENE_TITLES: Record<MockupScene, string> = {
   dayjournal: "DayLedger — Journal",
   fundoverview: "Fundshore — Overview",
   fundform: "Fundshore — Europe Equity Fund",
+  hoiriesteps: "Hoirie",
+  hoiriedroits: "Hoirie — Droits par héritier",
+  giftdesk: "Gift Aid Desk — Desk",
+  giftclaim: "Gift Aid Desk — Claims",
 };
 
 /** A full app window rendering the requested scene. */
@@ -1153,6 +1319,10 @@ export function AppMockup({
         {scene === "dayjournal" && <DayJournalScene />}
         {scene === "fundoverview" && <FundOverviewScene />}
         {scene === "fundform" && <FundFormScene />}
+        {scene === "hoiriesteps" && <HoirieStepsScene />}
+        {scene === "hoiriedroits" && <HoirieDroitsScene />}
+        {scene === "giftdesk" && <GiftDeskScene />}
+        {scene === "giftclaim" && <GiftClaimScene />}
       </MacWindow>
     </div>
   );

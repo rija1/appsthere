@@ -18,7 +18,8 @@ export function pick(text: Localized, locale: string): string {
  * one app — `editor`/`models`/`export`/`dropzone` are PureScribe, `console`
  * and `units` are Stagebox Remote, `logbook` and `recency` are Pilote,
  * `dueboard` and `upkeep` are Serviced, `seaprogress` and `sealog` are
- * SeaTally, `dayyear` and `dayjournal` are DayLedger, `fundoverview` and `fundform` are Fundshore — so the window title can be derived
+ * SeaTally, `dayyear` and `dayjournal` are DayLedger, `fundoverview` and `fundform` are Fundshore, `hoiriesteps` and
+ * `hoiriedroits` are Hoirie, `giftdesk` and `giftclaim` are Gift Aid Desk — so the window title can be derived
  * from the scene alone.
  */
 export type MockupScene =
@@ -37,7 +38,11 @@ export type MockupScene =
   | "dayyear"
   | "dayjournal"
   | "fundoverview"
-  | "fundform";
+  | "fundform"
+  | "hoiriesteps"
+  | "hoiriedroits"
+  | "giftdesk"
+  | "giftclaim";
 
 export interface AppFeature {
   id: string;
@@ -86,8 +91,13 @@ export interface FaqItem {
 export interface PricingTier {
   id: "free" | "pro";
   name: Localized;
-  /** Display price in USD; 0 renders as "Free". */
+  /** Display price (in `currency`, USD when omitted); 0 renders as "Free". */
   amountUsd: number;
+  /**
+   * Currency of `amountUsd` for an app sold in a single store territory
+   * (Hoirie: France, EUR; Gift Aid Desk: United Kingdom, GBP). Omitted = USD.
+   */
+  currency?: "USD" | "EUR" | "GBP";
   billing: "one-time" | "free";
   description: Localized;
   features: Localized[];

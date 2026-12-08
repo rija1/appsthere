@@ -91,7 +91,7 @@ export default async function AppsPage({ params }: AppsPageProps) {
                             {t("common.free")}
                           </span>
                           {paidTier
-                            ? ` · Pro ${formatUsd(paidTier.amountUsd, activeLocale)}`
+                            ? ` · Pro ${formatUsd(paidTier.amountUsd, activeLocale, paidTier.currency)}`
                             : null}
                         </p>
                       </div>

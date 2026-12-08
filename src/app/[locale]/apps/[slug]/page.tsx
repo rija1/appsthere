@@ -71,7 +71,7 @@ export default async function AppDetailPage({ params }: AppPageProps) {
       {
         "@type": "Offer",
         price: "0",
-        priceCurrency: "USD",
+        priceCurrency: paidTier?.currency ?? "USD",
         category: "Free",
       },
       ...(paidTier
@@ -79,7 +79,7 @@ export default async function AppDetailPage({ params }: AppPageProps) {
             {
               "@type": "Offer",
               price: String(paidTier.amountUsd),
-              priceCurrency: "USD",
+              priceCurrency: paidTier.currency ?? "USD",
               category: "Pro",
             },
           ]
