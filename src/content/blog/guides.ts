@@ -608,4 +608,135 @@ export const guides: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "motorhome-maintenance-log",
+    category: "guides",
+    locales: ["en", "fr"],
+    relatedApp: "serviced",
+    title: enFr(
+      "Keeping a motorhome maintenance log: what to record, and the dates that matter",
+      "Tenir le carnet d'entretien d'un camping-car : quoi noter, et les dates qui comptent",
+    ),
+    excerpt: enFr(
+      "A motorhome is a van and a small house on the same chassis, and each half has its own schedule. What to write down for each, plus the MOT and contrôle technique dates taken from gov.uk and service-public.fr.",
+      "Un camping-car, c'est un utilitaire et une petite maison sur le même châssis, et chaque moitié a son propre calendrier. Ce qu'il faut noter pour chacune, avec les dates du MOT et du contrôle technique d'après gov.uk et service-public.fr.",
+    ),
+    publishedAt: "2026-12-09",
+    readingMinutes: 5,
+    sections: [
+      {
+        paragraphs: [
+          enFr(
+            "Most motorhome owners have two piles of paper. One comes from the garage that services the base vehicle: oil, filters, brakes, cambelt. The other comes from whoever looks after the living area: gas, water, electrics, damp. When it's time to sell, or to make a warranty claim on a leak, the buyer or the manufacturer asks for both.",
+            "La plupart des propriétaires de camping-car ont deux piles de papiers. L'une vient du garage qui entretient le porteur : vidange, filtres, freins, courroie de distribution. L'autre vient de celui qui s'occupe de la cellule : gaz, eau, électricité, humidité. Au moment de vendre, ou de faire jouer la garantie après une infiltration, l'acheteur ou le constructeur demande les deux.",
+          ),
+          enFr(
+            "This guide sets out what's worth recording for each half, and the two legal dates that apply in the UK and in France. The legal rules come from the official pages linked at the end. For anything warranty related, your own warranty booklet is the only reference that counts.",
+            "Ce guide décrit ce qui mérite d'être noté pour chaque moitié, et les deux échéances légales au Royaume-Uni et en France. Les règles légales viennent des pages officielles citées à la fin. Pour tout ce qui touche à la garantie, seul votre propre livret de garantie fait foi.",
+          ),
+        ],
+      },
+      {
+        heading: enFr("The base vehicle: mileage or months, whichever comes first", "Le porteur : kilomètres ou mois, le premier atteint"),
+        paragraphs: [
+          enFr(
+            "Base vehicle servicing follows the chassis maker's schedule, and it's almost always written as two limits: so many kilometres or so many months. Motorhomes do few miles and sit still for months, so the time limit is often the one that bites. An engine that did 6,000 km in a year still needs its oil change if the schedule says every 12 months.",
+            "L'entretien du porteur suit le calendrier du constructeur du châssis, presque toujours écrit avec deux limites : tant de kilomètres ou tant de mois. Un camping-car roule peu et reste immobile des mois entiers, c'est donc souvent la limite de temps qui arrive en premier. Un moteur qui a fait 6 000 km dans l'année a quand même besoin de sa vidange si le calendrier dit tous les 12 mois.",
+          ),
+          enFr(
+            "For each job, note the date, the odometer reading, what was done and who did it. Keep the invoice. The odometer reading is what lets a buyer check that the history holds together.",
+            "Pour chaque intervention, notez la date, le kilométrage, ce qui a été fait et par qui. Gardez la facture. C'est le kilométrage qui permet à un acheteur de vérifier que l'historique tient debout.",
+          ),
+        ],
+      },
+      {
+        heading: enFr("The living area: what a habitation check covers", "La cellule : ce que couvre un contrôle d'habitabilité"),
+        paragraphs: [
+          enFr(
+            "In the UK the usual reference is the Approved Workshop Scheme. Practical Motorhome lists the areas its technicians work through: underbody, electrical systems, gas systems including the fridge, water systems, ventilation, fire and safety, and bodywork. The damp test is part of it, and it's the reading most buyers ask about.",
+            "Au Royaume-Uni, la référence habituelle est l'Approved Workshop Scheme. Le magazine Practical Motorhome liste les points que ses techniciens passent en revue : soubassement, électricité, gaz y compris le réfrigérateur, circuit d'eau, ventilation, incendie et sécurité, carrosserie. Le test d'humidité en fait partie, et c'est le relevé que les acheteurs demandent le plus.",
+          ),
+          enFr(
+            "Many manufacturers tie the body or water ingress warranty to a yearly check, and some say who's allowed to do it. The conditions differ from brand to brand, so read them in your booklet and log each check with its date and the workshop's name. Keep the damp report itself, since a line saying \"damp check OK\" won't carry much weight in a dispute.",
+            "Beaucoup de constructeurs lient la garantie d'étanchéité de la cellule à un contrôle annuel, et certains précisent qui a le droit de le faire. Les conditions varient d'une marque à l'autre : lisez-les dans votre livret et notez chaque contrôle avec sa date et le nom de l'atelier. Gardez le relevé d'humidité lui-même, car une simple ligne « humidité OK » ne pèsera pas lourd en cas de litige.",
+          ),
+        ],
+        list: [
+          enFr(
+            "Gas: date of the check, hoses and regulator replaced (they carry a date stamp).",
+            "Gaz : date du contrôle, flexibles et détendeur remplacés (ils portent une date de fabrication).",
+          ),
+          enFr(
+            "Water: winter draining, filter changes, tank cleaning.",
+            "Eau : vidange d'hivernage, changement de filtre, nettoyage des réservoirs.",
+          ),
+          enFr(
+            "Electrics: leisure battery fitted, its age, the RCD test.",
+            "Électricité : batterie cellule installée, son âge, test du différentiel.",
+          ),
+          enFr(
+            "Bodywork: damp readings, resealing work, roof and skylight seals.",
+            "Carrosserie : relevés d'humidité, reprises d'étanchéité, joints de toit et de lanterneaux.",
+          ),
+          enFr(
+            "Safety: smoke and carbon monoxide alarm batteries, fire extinguisher date.",
+            "Sécurité : piles des détecteurs de fumée et de monoxyde de carbone, date de l'extincteur.",
+          ),
+        ],
+      },
+      {
+        heading: enFr("UK: the MOT", "Royaume-Uni : le MOT"),
+        paragraphs: [
+          enFr(
+            "Gov.uk sets the date: you need an MOT by the third anniversary of the vehicle's registration, then by the anniversary of the last MOT. An MOT lasts a year. You can have the test up to a month minus a day before the current one runs out and keep the same renewal date. Testing earlier than that moves next year's renewal date.",
+            "Gov.uk fixe la date : il faut un MOT avant le troisième anniversaire de l'immatriculation, puis avant l'anniversaire du MOT précédent. Un MOT vaut un an. On peut passer le test jusqu'à un mois moins un jour avant l'expiration en gardant la même date de renouvellement. Plus tôt, la date de l'année suivante se décale.",
+          ),
+          enFr(
+            "Driving without a valid MOT can cost up to £1,000. The official MOT history service shows past results, the mileage recorded at each test and the next due date, which is handy for checking a motorhome you're about to buy.",
+            "Rouler sans MOT valide peut coûter jusqu'à 1 000 £. Le service officiel d'historique MOT affiche les résultats passés, le kilométrage relevé à chaque test et la prochaine échéance, ce qui est utile pour vérifier un camping-car avant de l'acheter.",
+          ),
+        ],
+      },
+      {
+        heading: enFr("France: the contrôle technique", "France : le contrôle technique"),
+        paragraphs: [
+          enFr(
+            "Service-public.fr treats a camping-car of 3.5 tonnes or less like a passenger car (category M1). The first contrôle technique is due in the 6 months before the 4th anniversary of first registration. Nobody sends you a reminder. A pass with no defects is valid for 2 years. After a fail for a major defect, the counter-inspection has to be done within 2 months.",
+            "Service-public.fr traite un camping-car de 3,5 tonnes au plus comme une voiture particulière (catégorie M1). Le premier contrôle technique doit être fait dans les 6 mois qui précèdent le 4e anniversaire de la première mise en circulation. Vous ne recevez pas de convocation. Un résultat favorable sans défaillance vaut 2 ans. Après un échec pour défaillance majeure, la contre-visite doit être faite dans les 2 mois.",
+          ),
+          enFr(
+            "Above 3.5 tonnes, service-public.fr says specific rules apply, so check the page for your vehicle's category before relying on the 2-year cycle.",
+            "Au-delà de 3,5 tonnes, service-public.fr indique que des règles particulières s'appliquent : vérifiez la fiche correspondant à la catégorie de votre véhicule avant de compter sur le cycle de 2 ans.",
+          ),
+        ],
+      },
+      {
+        heading: enFr("Keeping it all in one place", "Tout garder au même endroit"),
+        paragraphs: [
+          enFr(
+            "[Serviced](/apps/serviced) has a motorhome template with habitation jobs such as roof seals, the water system and the gas check, all editable, and you add the base vehicle's own schedule next to them. Each job can be due by date, by kilometres, or by whichever comes first, and you can add the MOT or contrôle technique as a dated job. When you sell, it exports a PDF record of the full history. It works offline, with no account, and the data stays on your devices.",
+            "[Entretien](/apps/serviced) propose un modèle camping-car avec des tâches de cellule comme les joints de toit, le circuit d'eau et le contrôle gaz, toutes modifiables, et vous y ajoutez le calendrier propre au porteur. Chaque tâche peut être due à une date, à un kilométrage, ou au premier des deux, et vous pouvez ajouter le MOT ou le contrôle technique comme une tâche datée. Au moment de vendre, l'app exporte un dossier PDF de tout l'historique. Elle fonctionne hors ligne, sans compte, et les données restent sur vos appareils.",
+          ),
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: "GOV.UK: Getting an MOT, when to get an MOT",
+        url: "https://www.gov.uk/getting-an-mot/when-to-get-an-mot",
+      },
+      {
+        label: "GOV.UK: Check the MOT history of a vehicle",
+        url: "https://www.gov.uk/check-mot-history",
+      },
+      {
+        label: "Service-public.fr (via justice.fr): Contrôle technique d'une voiture (catégorie M1), updated 1 January 2026",
+        url: "https://www.justice.fr/fiche/controle-technique-voiture-categorie-m1",
+      },
+      {
+        label: "Practical Motorhome: Motorhome habitation check",
+        url: "https://www.practicalmotorhome.com/advice/habitation-matters/motorhome-habitation-check",
+      },
+    ],
+  },
 ];
