@@ -44,19 +44,15 @@ export const dayLedger: AppDefinition = {
     "如果你在纽约保有住所，而一年中有部分时间住在别处，一旦在当地超过 183 天，州政府就可能将你视为居民——而在稽查中，需要由你逐日说明自己身在何处。DayLedger 就是你为那一天准备的记录。日子由你自己填写，附上佐证材料，应用再按公开的规则计数。它从不告诉你是否属于居民、住所在哪里或该如何申报：它只负责计数与存档，这些问题留给你和你的顾问。",
   ),
 
-  platforms: ["iOS 18+", "iPadOS 18+", "macOS 15+"],
+  platforms: ["iOS 18+", "iPadOS 18+"],
   version: "1.0",
-  // Not released yet: the dates below are those of this page. Set both to the
-  // real release date when the app clears App Review.
-  releasedAt: "2026-11-30",
-  updatedAt: "2026-11-30",
-  status: "coming-soon",
+  releasedAt: "2026-12-19",
+  updatedAt: "2026-12-19",
+  status: "available",
   heroScene: "dayyear",
 
-  licenseProductID: "com.dayledger.app.pro",
-  // No App Store Connect record yet (2026-11-30). Leave undefined until the
-  // app is live — apps.apple.com 404s for an app that isn't.
-  appStoreUrl: undefined,
+  licenseProductID: "com.appsthere.dayledger.pro",
+  appStoreUrl: "https://apps.apple.com/app/id6840989288",
 
   features: [
     {
@@ -252,7 +248,7 @@ export const dayLedger: AppDefinition = {
         l("Evidence attached to each day", "Pièces jointes à chaque jour", "为每一天附加佐证"),
         l("Audit report PDF, CSV export and import", "Dossier d'audit PDF, export et import CSV", "PDF 稽查报告、CSV 导出与导入"),
         l("Full backup with your photos", "Sauvegarde complète avec vos photos", "包含照片的完整备份"),
-        l("iPhone, iPad and Mac", "iPhone, iPad et Mac", "iPhone、iPad 与 Mac"),
+        l("iPhone and iPad", "iPhone et iPad", "iPhone 与 iPad"),
       ],
       cta: "download",
       highlighted: false,
@@ -271,7 +267,7 @@ export const dayLedger: AppDefinition = {
         l("Everything in Free", "Tout le gratuit", "包含免费版全部功能"),
         l("Every tax year", "Toutes les années fiscales", "所有纳税年度"),
         l("Connecticut, New Jersey, Massachusetts, and the California note", "Connecticut, New Jersey, Massachusetts, et la note sur la Californie", "康涅狄格、新泽西、马萨诸塞，以及加利福尼亚说明"),
-        l("Universal purchase — iPhone, iPad and Mac", "Achat universel — iPhone, iPad et Mac", "通用购买——iPhone、iPad 与 Mac"),
+        l("Universal purchase — iPhone and iPad", "Achat universel — iPhone et iPad", "通用购买——iPhone 与 iPad"),
         l("Restore on any new device", "Restauration sur tout nouvel appareil", "在任何新设备上恢复"),
       ],
       cta: "buy",
@@ -366,9 +362,9 @@ export const dayLedger: AppDefinition = {
         "哪些功能免费？Pro 增加了什么？",
       ),
       answer: l(
-        "Your first tax year is free, for good, with New York State and New York City. DayLedger Pro is a one-time in-app purchase, billed by Apple, that opens every tax year and the other states; it covers iPhone, iPad and Mac, and there is no subscription. Reports, CSV, backups and imports are never restricted, with or without Pro.",
-        "Votre première année fiscale est gratuite, pour toujours, avec l'État et la ville de New York. DayLedger Pro est un achat intégré unique, facturé par Apple, qui ouvre toutes les années fiscales et les autres États ; il couvre iPhone, iPad et Mac, sans abonnement. Dossiers, CSV, sauvegardes et imports ne sont jamais restreints, avec ou sans Pro.",
-        "你的第一个纳税年度永久免费，包含纽约州与纽约市。DayLedger Pro 是由 Apple 计费的一次性应用内购买，可开启所有纳税年度及其他各州；适用于 iPhone、iPad 与 Mac，无订阅。无论是否购买 Pro，报告、CSV、备份与导入都不受限制。",
+        "Your first tax year is free, for good, with New York State and New York City. DayLedger Pro is a one-time in-app purchase, billed by Apple, that opens every tax year and the other states; it covers iPhone and iPad, and there is no subscription. Reports, CSV, backups and imports are never restricted, with or without Pro.",
+        "Votre première année fiscale est gratuite, pour toujours, avec l'État et la ville de New York. DayLedger Pro est un achat intégré unique, facturé par Apple, qui ouvre toutes les années fiscales et les autres États ; il couvre iPhone et iPad, sans abonnement. Dossiers, CSV, sauvegardes et imports ne sont jamais restreints, avec ou sans Pro.",
+        "你的第一个纳税年度永久免费，包含纽约州与纽约市。DayLedger Pro 是由 Apple 计费的一次性应用内购买，可开启所有纳税年度及其他各州；适用于 iPhone 与 iPad，无订阅。无论是否购买 Pro，报告、CSV、备份与导入都不受限制。",
       ),
     },
     {
@@ -391,9 +387,9 @@ export const dayLedger: AppDefinition = {
       id: "req-os",
       label: l("Operating system", "Système d'exploitation", "操作系统"),
       value: l(
-        "iOS 18+, iPadOS 18+, or macOS 15 Sequoia+",
-        "iOS 18+, iPadOS 18+ ou macOS 15 Sequoia+",
-        "iOS 18 及以上、iPadOS 18 及以上，或 macOS 15 Sequoia 及以上",
+        "iOS 18+ or iPadOS 18+",
+        "iOS 18+ ou iPadOS 18+",
+        "iOS 18 或 iPadOS 18 及以上",
       ),
     },
     {
@@ -427,9 +423,9 @@ export const dayLedger: AppDefinition = {
       id: "req-purchase",
       label: l("Purchase", "Achat", "购买"),
       value: l(
-        "Free download; Pro is a one-time in-app purchase (universal across iPhone, iPad, Mac)",
-        "Téléchargement gratuit ; Pro est un achat intégré unique (universel iPhone, iPad, Mac)",
-        "免费下载；Pro 为一次性应用内购买（iPhone、iPad、Mac 通用）",
+        "Free download; Pro is a one-time in-app purchase (universal across iPhone and iPad)",
+        "Téléchargement gratuit ; Pro est un achat intégré unique (universel iPhone et iPad)",
+        "免费下载；Pro 为一次性应用内购买（iPhone 与 iPad 通用）",
       ),
     },
   ],
